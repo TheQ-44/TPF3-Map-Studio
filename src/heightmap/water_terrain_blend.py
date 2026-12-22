@@ -167,7 +167,7 @@ def build_water_mask(
     w_px: int,
     h_px: int,
     waterway_width_px: int = 3,
-    waterway_types: frozenset[str] | None = None,
+    waterway_types: frozenset[str] | None = frozenset({"river", "canal"}),
 ) -> np.ndarray:
     """
     Baut eine binäre Maske (True=Wasser) in derselben Auflösung wie das
