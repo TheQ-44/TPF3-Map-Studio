@@ -197,7 +197,7 @@ RIVER_WIDTH_RANGE_PX = (1, 12)
 # Als Bezug fuer den Gefaelle-Ausgleich zaehlen Seen/Wasserflaechen sowie
 # diese Wasserwege - Baeche und Graeben bewusst nicht: sie liegen oft weit
 # ueber dem Talfluss und wuerden ihre Umgebung sonst unnatuerlich absenken.
-REFERENCE_WATERWAY_TYPES = frozenset({"river", "canal", "stream"})
+REFERENCE_WATERWAY_TYPES = frozenset({"river"})
 
 
 class _WheelGuard(QObject):
