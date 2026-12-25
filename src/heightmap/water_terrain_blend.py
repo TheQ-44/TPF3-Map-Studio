@@ -237,7 +237,7 @@ def build_water_mask(
 
     # Kleine isolierte Wasserflaechen unter 5000 m2 realer Flaeche entfernen.
     # Flusslinien werden erst danach hinzugefuegt.
-    min_real_area_m2 = 5000.0
+    min_real_area_m2 = 10000.0
     scale = float(getattr(selection, "scale_factor", 1.0) or 1.0)
 
     real_pixel_area_m2 = (
