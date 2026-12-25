@@ -235,6 +235,34 @@ def build_water_mask(
             if ring_is_usable(points):
                 draw.polygon(points, fill=0)
 
+    # Kleine isolierte Wasserflaechen unter 5000 m2 realer Flaeche entfernen.
+    # Flusslinien werden erst danach hinzugefuegt.
+    min_real_area_m2 = 5000.0
+    scale = float(getattr(selection, "scale_factor", 1.0) or 1.0)
+
+    real_pixel_area_m2 = (
+        (selection.width_m / w_px)
+        * (selection.height_m / h_px)
+        * scale * scale
+    )
+
+    min_area_px = max(
+        1,
+        int(np.ceil(min_real_area_m2 / real_pixel_area_m2))
+    )
+
+    polygon_mask = np.array(mask_img, dtype=bool)
+    polygon_mask = filter_small_water_bodies(
+        polygon_mask,
+        min_area_px
+    )
+
+    mask_img = Image.fromarray(
+        (polygon_mask.astype(np.uint8) * 255),
+        mode="L"
+    )
+    draw = ImageDraw.Draw(mask_img)    
+    
     # Wasserwege (Flüsse/Bäche) - als Linie mit fester Breite, da sie in
     # OSM nur als Mittellinie ohne Flächen-Geometrie vorliegen.
     for way in OSMFilter.waterways(osm):
